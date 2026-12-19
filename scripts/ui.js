@@ -46,3 +46,43 @@ export function displayUser(userData) {
 
   profile.replaceChildren(card);
 }
+
+export function displayRepos(reposData) {
+
+  const repoContainer = document.createElement('div');
+  repoContainer.className = 'repo-container';
+
+  const repoHeading = document.createElement('h3');
+  repoHeading.textContent = 'Public Repositories';
+
+  repoContainer.append(repoHeading);
+
+  reposData.forEach((repo) => {
+    const repoCard = document.createElement('div');
+    repoCard.className = 'repo-card';
+
+    const repoName = document.createElement('h4');
+    repoName.textContent = repo.name;
+
+    const description = document.createElement('p');
+    description.textContent = repo.description || 'No description available';
+
+    const language = document.createElement('p');
+    language.textContent = `Language: ${repo.language || 'Not specified'}`;
+
+    const stars = document.createElement('p');
+    stars.textContent = `⭐ ${repo.stargazers_count}`;
+
+    const repoLink = document.createElement('a');
+    repoLink.textContent = 'View Repository';
+    repoLink.href = repo.html_url;
+    repoLink.target = '_blank';
+    repoLink.rel = 'noopener noreferrer';
+
+    repoCard.append(repoName, description, language, stars, repoLink);
+
+    repoContainer.append(repoCard);
+  });
+
+  profile.append(repoContainer);
+}
