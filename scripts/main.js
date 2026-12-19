@@ -1,27 +1,27 @@
 import { getUser } from "./api.js";
-import { displayUser } from "./ui.js";
-
+import { displayUser, showLoading, showError } from "./ui.js";
 
 const userName = document.getElementById('username');
 const searchForm = document.getElementById('searchForm');
 
-
-searchForm.addEventListener('submit' ,async (event) =>{
+searchForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+
   const name = userName.value.trim();
-  if(!name){
-    console.log('enter username');
+
+  if (!name) {
+    showError('Please enter a username');
     return;
   }
 
-try {
-  const userData = await getUser(name);
-  displayUser(userData);
-  } catch(error){
-    console.log(error.message);
-    
+  try {
+    showLoading();
+
+    const userData = await getUser(name);
+
+    displayUser(userData);
+
+  } catch (error) {
+    showError(error.message);
   }
-
-  
-
-})
+});

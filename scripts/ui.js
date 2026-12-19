@@ -1,7 +1,14 @@
 const profile = document.getElementById('profile');
 
-export function displayUser(userData) {
+export function showLoading() {
+  profile.textContent = 'Loading...';
+}
 
+export function showError(message) {
+  profile.textContent = message;
+}
+
+export function displayUser(userData) {
   const card = document.createElement('div');
   card.className = 'profile-card';
 
@@ -20,16 +27,22 @@ export function displayUser(userData) {
 
   const followers = document.createElement('p');
   followers.textContent = `Followers: ${userData.followers}`;
-  
+
   const following = document.createElement('p');
   following.textContent = `Following: ${userData.following}`;
 
   const publicRepositories = document.createElement('p');
   publicRepositories.textContent = `Repositories: ${userData.public_repos}`;
 
-  
-
-  card.append(avatar, name, login, bio , followers , following , publicRepositories );
+  card.append(
+    avatar,
+    name,
+    login,
+    bio,
+    followers,
+    following,
+    publicRepositories
+  );
 
   profile.replaceChildren(card);
 }
